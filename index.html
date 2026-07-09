@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Homework · Travelling Vocabulary</title>
+    <style>
+        /* ----- RESET & BASE (mobile-first) ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #0b1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+
+        .presentation {
+            width: 100%;
+            max-width: 500px;
+            height: 92vh;
+            max-height: 820px;
+            background: #f5f7fb;
+            border-radius: 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slides-wrapper {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slides-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            padding: 28px 20px 16px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background: #f5f7fb;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .slide-title {
+            background: linear-gradient(145deg, #0b1a2e 0%, #1a3a5a 100%);
+            color: #fff;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .slide-title h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(to right, #f9d976, #f39b7b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide-title .sub {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .slide-title .emoji-big {
+            font-size: 3.6rem;
+            margin-bottom: 16px;
+            -webkit-text-fill-color: initial;
+        }
+
+        .slide-title .homework-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 6px 22px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 1px;
+            margin-top: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .slide-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e8ecf2;
+            flex-shrink: 0;
+        }
+
+        .slide-header .number {
+            background: #1a3a5a;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .slide-header h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #0b1a2e;
+            line-height: 1.2;
+        }
+
+        .slide-header h2 span {
+            color: #e67e22;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 0;
+        }
+
+        .content p {
+            font-size: 1rem;
+            color: #2c3e50;
+            line-height: 1.5;
+        }
+
+        /* ----- MATCHING (two‑column) ----- */
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+            padding-right: 4px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .match-col h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a3a5a;
+            margin-bottom: 2px;
+            letter-spacing: 0.3px;
+            flex-shrink: 0;
+        }
+
+        .match-item {
+            background: #fff;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #0b1a2e;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            border: 3px solid #dce3ec;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            touch-action: manipulation;
+            user-select: none;
+            min-height: 44px;
+        }
+
+        .match-item:active {
+            transform: scale(0.96);
+        }
+
+        .match-item.selected {
+            border-color: #e67e22;
+            background: #fef3e8;
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(230, 126, 34, 0.2);
+        }
+
+        .match-item.correct {
+            border-color: #27ae60;
+            background: #eafaf1;
+            cursor: default;
+            opacity: 0.85;
+        }
+
+        .match-item.correct .status {
+            color: #27ae60;
+        }
+
+        .match-item.wrong {
+            border-color: #e74c3c;
+            background: #fdedec;
+            animation: shake 0.4s ease;
+        }
+
+        .match-item.wrong .status {
+            color: #e74c3c;
+        }
+
+        .match-item.matched {
+            border-color: #27ae60;
+            background: #eafaf1;
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        .match-item .status {
+            margin-left: auto;
+            font-size: 1.2rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .match-item .item-number {
+            background: #e8ecf2;
+            color: #3d5166;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .match-item.correct .item-number {
+            background: #27ae60;
+            color: #fff;
+        }
+
+        .match-item.matched .item-number {
+            background: #27ae60;
+            color: #fff;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+
+        .match-feedback {
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .match-feedback.idle {
+            background: #eef2f7;
+            color: #5d6f83;
+            border: 2px solid transparent;
+        }
+
+        .match-feedback.success {
+            background: #eafaf1;
+            color: #1a7a3a;
+            border: 2px solid #27ae60;
+        }
+
+        .match-feedback.error {
+            background: #fdedec;
+            color: #922b21;
+            border: 2px solid #e74c3c;
+        }
+
+        .match-feedback.complete {
+            background: #fef9e7;
+            color: #7d6608;
+            border: 2px solid #f1c40f;
+        }
+
+        .action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex-shrink: 0;
+            padding-top: 4px;
+        }
+
+        .action-row .progress-text {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .action-row .reset-btn {
+            background: #1a3a5a;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            touch-action: manipulation;
+        }
+
+        .action-row .reset-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* ----- FILL IN THE BLANK (unchanged) ----- */
+        .blank-sentence {
+            background: #fff;
+            padding: 16px 18px;
+            border-radius: 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            border: 2px solid #e8ecf2;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #1a2a3a;
+            flex-shrink: 0;
+        }
+
+        .blank-sentence .blank-highlight {
+            display: inline-block;
+            min-width: 100px;
+            padding: 2px 12px;
+            border-bottom: 3px dashed #e67e22;
+            color: #e67e22;
+            font-weight: 600;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .blank-sentence .blank-highlight.filled {
+            border-bottom-color: #27ae60;
+            color: #1a7a3a;
+            background: #eafaf1;
+            border-radius: 6px;
+            padding: 2px 14px;
+        }
+
+        .blank-sentence .blank-highlight.filled.correct {
+            border-bottom-color: #27ae60;
+            color: #1a7a3a;
+        }
+
+        .blank-sentence .blank-highlight.filled.wrong {
+            border-bottom-color: #e74c3c;
+            color: #922b21;
+            background: #fdedec;
+        }
+
+        .word-bank-mini {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px 12px;
+            background: #eef2f7;
+            border-radius: 16px;
+            border: 2px solid #dce3ec;
+            flex-shrink: 0;
+            justify-content: center;
+            margin: 4px 0 8px;
+        }
+
+        .word-bank-mini .bank-word {
+            background: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0b1a2e;
+            border: 2px solid #c0c8d4;
+            cursor: pointer;
+            transition: all 0.2s;
+            touch-action: manipulation;
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .word-bank-mini .bank-word:active {
+            transform: scale(0.94);
+        }
+
+        .word-bank-mini .bank-word.used {
+            opacity: 0.3;
+            pointer-events: none;
+            transform: scale(0.9);
+        }
+
+        .word-bank-mini .bank-word.selected {
+            border-color: #e67e22;
+            background: #fef3e8;
+            transform: scale(1.04);
+        }
+
+        /* ----- QUIZ (unchanged) ----- */
+        .quiz-item {
+            background: #fff;
+            padding: 14px 16px;
+            border-radius: 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            border: 2px solid #e8ecf2;
+            flex-shrink: 0;
+        }
+
+        .quiz-item .q-text {
+            font-weight: 600;
+            font-size: 0.98rem;
+            color: #0b1a2e;
+            margin-bottom: 8px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .quiz-options .opt {
+            padding: 8px 16px;
+            border-radius: 12px;
+            border: 2px solid #d0d7e2;
+            background: #f5f7fb;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1a2a3a;
+            cursor: pointer;
+            transition: all 0.2s;
+            touch-action: manipulation;
+        }
+
+        .quiz-options .opt:active {
+            transform: scale(0.97);
+        }
+
+        .quiz-options .opt.selected {
+            border-color: #e67e22;
+            background: #fef3e8;
+        }
+
+        .quiz-options .opt.correct {
+            border-color: #27ae60;
+            background: #eafaf1;
+            color: #1a7a3a;
+            cursor: default;
+        }
+
+        .quiz-options .opt.correct::after {
+            content: " ✅";
+            font-weight: 700;
+        }
+
+        .quiz-options .opt.wrong {
+            border-color: #e74c3c;
+            background: #fdedec;
+            color: #922b21;
+            cursor: default;
+        }
+
+        .quiz-options .opt.wrong::after {
+            content: " ❌";
+            font-weight: 700;
+        }
+
+        .quiz-options .opt.disabled {
+            cursor: default;
+            opacity: 0.6;
+        }
+
+        .feedback-bar {
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            transition: all 0.3s;
+            margin-top: 2px;
+        }
+
+        .feedback-bar.idle {
+            background: #eef2f7;
+            color: #5d6f83;
+            border: 2px solid transparent;
+        }
+
+        .feedback-bar.success {
+            background: #eafaf1;
+            color: #1a7a3a;
+            border: 2px solid #27ae60;
+        }
+
+        .feedback-bar.error {
+            background: #fdedec;
+            color: #922b21;
+            border: 2px solid #e74c3c;
+        }
+
+        .feedback-bar.complete {
+            background: #fef9e7;
+            color: #7d6608;
+            border: 2px solid #f1c40f;
+        }
+
+        /* ----- NAVIGATION (mobile-friendly) ----- */
+        .nav-bar {
+            background: #fff;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e8ecf2;
+            flex-shrink: 0;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-bar button {
+            background: #1a3a5a;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            touch-action: manipulation;
+            min-height: 40px;
+            min-width: 72px;
+        }
+
+        .nav-bar button:active {
+            transform: scale(0.94);
+        }
+
+        .nav-bar button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .nav-bar .dots {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-bar .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d0d7e2;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: 0.25s;
+            touch-action: manipulation;
+            min-width: 10px;
+        }
+
+        .nav-bar .dot.active {
+            background: #e67e22;
+            width: 28px;
+            border-radius: 5px;
+        }
+
+        .nav-bar .dot:active {
+            transform: scale(0.85);
+        }
+
+        .slide-counter {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* Scrollbars */
+        .slide::-webkit-scrollbar,
+        .match-col::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .slide::-webkit-scrollbar-track,
+        .match-col::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .slide::-webkit-scrollbar-thumb,
+        .match-col::-webkit-scrollbar-thumb {
+            background: #c0c8d4;
+            border-radius: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 420px) {
+            .slide {
+                padding: 20px 14px 12px;
+            }
+            .slide-title h1 {
+                font-size: 2.0rem;
+            }
+            .slide-header h2 {
+                font-size: 1.1rem;
+            }
+            .match-item {
+                font-size: 0.85rem;
+                padding: 8px 10px;
+                min-height: 38px;
+            }
+            .match-item .item-number {
+                width: 22px;
+                height: 22px;
+                font-size: 0.6rem;
+            }
+            .match-feedback {
+                font-size: 0.85rem;
+                padding: 8px 14px;
+                min-height: 38px;
+            }
+            .blank-sentence {
+                font-size: 0.9rem;
+                padding: 12px 14px;
+            }
+            .blank-sentence .blank-highlight {
+                min-width: 70px;
+                font-size: 0.9rem;
+            }
+            .word-bank-mini .bank-word {
+                font-size: 0.85rem;
+                padding: 6px 14px;
+            }
+            .quiz-item .q-text {
+                font-size: 0.9rem;
+            }
+            .quiz-options .opt {
+                font-size: 0.85rem;
+                padding: 6px 14px;
+            }
+            .feedback-bar {
+                font-size: 0.85rem;
+                padding: 8px 14px;
+                min-height: 38px;
+            }
+            .nav-bar button {
+                font-size: 0.75rem;
+                padding: 6px 14px;
+                min-height: 34px;
+                min-width: 60px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .slide-title h1 {
+                font-size: 1.6rem;
+            }
+            .match-item {
+                font-size: 0.75rem;
+                padding: 6px 8px;
+                min-height: 34px;
+            }
+            .blank-sentence {
+                font-size: 0.8rem;
+                padding: 10px 10px;
+            }
+            .blank-sentence .blank-highlight {
+                min-width: 60px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @supports (padding: max(0px)) {
+            .presentation {
+                padding-left: max(12px, env(safe-area-inset-left));
+                padding-right: max(12px, env(safe-area-inset-right));
+                padding-top: max(0px, env(safe-area-inset-top));
+                padding-bottom: max(0px, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation">
+
+        <!-- SLIDES WRAPPER -->
+        <div class="slides-wrapper">
+            <div class="slides-track" id="slidesTrack">
+
+                <!-- ===== SLIDE 1 – TITLE ===== -->
+                <div class="slide slide-title">
+                    <div class="emoji-big">🌍</div>
+                    <h1>Homework</h1>
+                    <div class="sub">Travelling Vocabulary</div>
+                    <div class="homework-badge">📘 A1 · Practice Pack</div>
+                    <div style="margin-top:24px; font-size:0.95rem; color:rgba(255,255,255,0.45); line-height:1.6; max-width:280px;">
+                        Match · Fill · Quiz<br>
+                        <span style="font-size:0.8rem; opacity:0.7;">4 quick exercises to master the words</span>
+                    </div>
+                </div>
+
+                <!-- ===== SLIDE 2 – MATCHING (English → Russian) ===== -->
+                <div class="slide" id="slideMatch">
+                    <div class="slide-header">
+                        <div class="number">🧩</div>
+                        <h2>Match <span>English → Russian</span></h2>
+                    </div>
+                    <div class="content">
+                        <p style="font-size:0.95rem; color:#3d5166; flex-shrink:0;">
+                            Tap an <strong>English</strong> word on the left, then tap its <strong>Russian</strong> translation on the right.
+                        </p>
+                        <div class="matching-container" id="matchingContainer">
+                            <div class="match-col" id="wordsCol">
+                                <h3>🇬🇧 English</h3>
+                            </div>
+                            <div class="match-col" id="defsCol">
+                                <h3>🇷🇺 Russian</h3>
+                            </div>
+                        </div>
+                        <div class="match-feedback idle" id="matchFeedback">
+                            💡 Tap a word, then tap a translation.
+                        </div>
+                        <div class="action-row">
+                            <span class="progress-text" id="matchProgress">0 / 8 matched</span>
+                            <button class="reset-btn" id="resetMatchBtn">🔄 Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== SLIDE 3 – FILL IN THE BLANK ===== -->
+                <div class="slide" id="slideFill">
+                    <div class="slide-header">
+                        <div class="number">✏️</div>
+                        <h2>Fill in the <span>blank</span></h2>
+                    </div>
+                    <div class="content">
+                        <p style="font-size:0.95rem; color:#3d5166; flex-shrink:0;">
+                            Tap a word from the bank, then tap the <strong>dashed blank</strong> to place it.
+                        </p>
+                        <div class="word-bank-mini" id="wordBankMini">
+                            <!-- injected by JS -->
+                        </div>
+                        <div id="fillSentencesContainer" style="display:flex; flex-direction:column; gap:12px; flex:1; overflow-y:auto; padding:2px 0; -webkit-overflow-scrolling:touch;">
+                            <!-- injected by JS -->
+                        </div>
+                        <div class="feedback-bar idle" id="fillFeedback">💡 Pick a word, then tap a blank.</div>
+                        <div class="action-row">
+                            <span class="progress-text" id="fillProgress">0 / 6 completed</span>
+                            <button class="reset-btn" id="resetFillBtn">🔄 Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== SLIDE 4 – QUIZ ===== -->
+                <div class="slide" id="slideQuiz">
+                    <div class="slide-header">
+                        <div class="number">📝</div>
+                        <h2>Quick <span>quiz</span></h2>
+                    </div>
+                    <div class="content">
+                        <p style="font-size:0.95rem; color:#3d5166; flex-shrink:0;">
+                            Choose the best word to complete each sentence.
+                        </p>
+                        <div id="quizContainer" style="display:flex; flex-direction:column; gap:14px; flex:1; overflow-y:auto; padding:2px 0; -webkit-overflow-scrolling:touch;">
+                            <!-- injected by JS -->
+                        </div>
+                        <div class="feedback-bar idle" id="quizFeedback">💡 Tap an option for each question.</div>
+                        <div class="action-row">
+                            <span class="progress-text" id="quizProgress">0 / 5 answered</span>
+                            <button class="reset-btn" id="resetQuizBtn">🔄 Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /slides-track -->
+        </div><!-- /slides-wrapper -->
+
+        <!-- ===== NAVIGATION ===== -->
+        <div class="nav-bar">
+            <button id="prevBtn" disabled>◀ Back</button>
+            <div class="dots" id="dotsContainer"></div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span class="slide-counter" id="slideCounter">1 / 4</span>
+                <button id="nextBtn">Next ▶</button>
+            </div>
+        </div>
+
+    </div><!-- /presentation -->
+
+    <script>
+        // ============================================================
+        //  NAVIGATION (4 slides)
+        // ============================================================
+        (function() {
+            const track = document.getElementById('slidesTrack');
+            const slides = track.querySelectorAll('.slide');
+            const total = slides.length;
+            let current = 0;
+
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const dotsContainer = document.getElementById('dotsContainer');
+            const counter = document.getElementById('slideCounter');
+
+            for (let i = 0; i < total; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'dot' + (i === 0 ? ' active' : '');
+                dot.dataset.index = i;
+                dot.setAttribute('aria-label', `Go to slide ${i+1}`);
+                dot.addEventListener('click', () => goTo(i));
+                dotsContainer.appendChild(dot);
+            }
+
+            const dots = dotsContainer.querySelectorAll('.dot');
+
+            function updateUI() {
+                track.style.transform = `translateX(-${current * 100}%)`;
+                dots.forEach((d, i) => {
+                    d.classList.toggle('active', i === current);
+                });
+                prevBtn.disabled = current === 0;
+                nextBtn.disabled = current === total - 1;
+                counter.textContent = `${current+1} / ${total}`;
+            }
+
+            function goTo(index) {
+                if (index < 0) index = 0;
+                if (index >= total) index = total - 1;
+                if (index === current) return;
+                current = index;
+                updateUI();
+            }
+
+            prevBtn.addEventListener('click', () => goTo(current - 1));
+            nextBtn.addEventListener('click', () => goTo(current + 1));
+
+            let touchStartX = 0;
+            let touchEndX = 0;
+            const wrapper = document.querySelector('.slides-wrapper');
+            wrapper.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            wrapper.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 40) {
+                    if (diff > 0) goTo(current + 1);
+                    else goTo(current - 1);
+                }
+            }, { passive: true });
+
+            updateUI();
+        })();
+
+        // ============================================================
+        //  MATCHING GAME (English → Russian)
+        // ============================================================
+        (function() {
+            const pairs = [
+                { id: 0, english: 'hotel', russian: 'отель' },
+                { id: 1, english: 'scuba diving', russian: 'дайвинг' },
+                { id: 2, english: 'camping', russian: 'кемпинг' },
+                { id: 3, english: 'tree house', russian: 'домик на дереве' },
+                { id: 4, english: 'to book', russian: 'бронировать' },
+                { id: 5, english: 'to pack', russian: 'упаковывать' },
+                { id: 6, english: 'sunbathing', russian: 'загорать' },
+                { id: 7, english: 'sightseeing', russian: 'осмотр достопримечательностей' }
+            ];
+
+            const total = pairs.length;
+            let matchedIds = new Set();
+            let selectedWordId = null;
+            let isProcessing = false;
+
+            const wordsCol = document.getElementById('wordsCol');
+            const defsCol = document.getElementById('defsCol');
+            const feedback = document.getElementById('matchFeedback');
+            const progress = document.getElementById('matchProgress');
+            const resetBtn = document.getElementById('resetMatchBtn');
+
+            function shuffle(arr) {
+                const a = [...arr];
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+
+            let shuffledDefs = shuffle(pairs);
+
+            function render() {
+                // Left column: English words
+                wordsCol.innerHTML = '<h3>🇬🇧 English</h3>';
+                pairs.forEach(p => {
+                    const div = document.createElement('div');
+                    div.className = 'match-item';
+                    div.dataset.id = p.id;
+                    if (matchedIds.has(p.id)) {
+                        div.classList.add('matched');
+                    }
+                    if (selectedWordId === p.id && !matchedIds.has(p.id)) {
+                        div.classList.add('selected');
+                    }
+                    div.innerHTML = `
+                        <span class="item-number">${p.id + 1}</span>
+                        ${p.english}
+                        <span class="status">${matchedIds.has(p.id) ? '✅' : ''}</span>
+                    `;
+                    div.addEventListener('click', () => onWordClick(p.id));
+                    wordsCol.appendChild(div);
+                });
+
+                // Right column: Russian translations (shuffled)
+                defsCol.innerHTML = '<h3>🇷🇺 Russian</h3>';
+                shuffledDefs.forEach(p => {
+                    const div = document.createElement('div');
+                    div.className = 'match-item';
+                    div.dataset.id = p.id;
+                    if (matchedIds.has(p.id)) {
+                        div.classList.add('matched');
+                    }
+                    div.innerHTML = `
+                        <span class="item-number">${String.fromCharCode(65 + shuffledDefs.indexOf(p))}</span>
+                        ${p.russian}
+                        <span class="status">${matchedIds.has(p.id) ? '✅' : ''}</span>
+                    `;
+                    div.addEventListener('click', () => onDefClick(p.id));
+                    defsCol.appendChild(div);
+                });
+
+                progress.textContent = `${matchedIds.size} / ${total} matched`;
+                if (matchedIds.size === total) {
+                    feedback.className = 'match-feedback complete';
+                    feedback.textContent = '🎉 Perfect! You matched all 8 words!';
+                }
+            }
+
+            function onWordClick(id) {
+                if (isProcessing) return;
+                if (matchedIds.has(id)) return;
+                if (selectedWordId === id) {
+                    selectedWordId = null;
+                    render();
+                    return;
+                }
+                selectedWordId = id;
+                render();
+                feedback.className = 'match-feedback idle';
+                feedback.textContent = `🔍 Now tap the Russian translation for "${pairs.find(p => p.id === id).english}"`;
+            }
+
+            function onDefClick(id) {
+                if (isProcessing) return;
+                if (matchedIds.has(id)) return;
+                if (selectedWordId === null) {
+                    feedback.className = 'match-feedback error';
+                    feedback.textContent = '⚠️ Please tap an English word first!';
+                    setTimeout(() => {
+                        if (!isProcessing) {
+                            feedback.className = 'match-feedback idle';
+                            feedback.textContent = '💡 Tap a word, then tap a translation.';
+                        }
+                    }, 1500);
+                    return;
+                }
+
+                const wordId = selectedWordId;
+                if (wordId === id) {
+                    // Correct match
+                    matchedIds.add(wordId);
+                    selectedWordId = null;
+                    feedback.className = 'match-feedback success';
+                    const word = pairs.find(p => p.id === wordId);
+                    feedback.textContent = `✅ Correct! "${word.english}" → "${word.russian}"`;
+                    render();
+                    if (matchedIds.size === total) {
+                        feedback.className = 'match-feedback complete';
+                        feedback.textContent = '🎉 Congratulations! You matched all 8 words! 🌟';
+                        isProcessing = false;
+                    } else {
+                        setTimeout(() => {
+                            if (matchedIds.size < total) {
+                                feedback.className = 'match-feedback idle';
+                                feedback.textContent = '💡 Tap a word, then tap a translation.';
+                            }
+                            isProcessing = false;
+                        }, 1200);
+                    }
+                } else {
+                    // Wrong match
+                    feedback.className = 'match-feedback error';
+                    const word = pairs.find(p => p.id === wordId);
+                    const def = pairs.find(p => p.id === id);
+                    feedback.textContent = `❌ "${word.english}" does not match "${def.russian}". Try again!`;
+                    // Highlight wrong items
+                    const wordEl = wordsCol.querySelector(`.match-item[data-id="${wordId}"]`);
+                    const defEl = defsCol.querySelector(`.match-item[data-id="${id}"]`);
+                    if (wordEl) wordEl.classList.add('wrong');
+                    if (defEl) defEl.classList.add('wrong');
+                    setTimeout(() => {
+                        if (wordEl) wordEl.classList.remove('wrong');
+                        if (defEl) defEl.classList.remove('wrong');
+                        selectedWordId = null;
+                        render();
+                        if (matchedIds.size < total) {
+                            feedback.className = 'match-feedback idle';
+                            feedback.textContent = '💡 Tap a word, then tap a translation.';
+                        }
+                        isProcessing = false;
+                    }, 1000);
+                    isProcessing = true;
+                }
+            }
+
+            function resetGame() {
+                if (isProcessing) return;
+                matchedIds.clear();
+                selectedWordId = null;
+                shuffledDefs = shuffle(pairs);
+                feedback.className = 'match-feedback idle';
+                feedback.textContent = '💡 Tap a word, then tap a translation.';
+                render();
+            }
+
+            resetBtn.addEventListener('click', resetGame);
+            render();
+        })();
+
+        // ============================================================
+        //  FILL IN THE BLANK (unchanged)
+        // ============================================================
+        (function() {
+            const fillData = [{
+                id: 0,
+                before: 'The King Resort has been one of the most popular beach ',
+                after: ' in Thailand since 2016.',
+                answer: 'resorts'
+            }, {
+                id: 1,
+                before: 'Have you ever thought we can go ',
+                after: ' and stay in tents in the mountains?',
+                answer: 'camping'
+            }, {
+                id: 2,
+                before: 'Have you ever stayed in a ',
+                after: ' in the forest?',
+                answer: 'tree house'
+            }, {
+                id: 3,
+                before: 'Alex hasn\'t ',
+                after: ' a room in a cheap hotel since he was a student.',
+                answer: 'booked'
+            }, {
+                id: 4,
+                before: 'I\'ve tried to go ',
+                after: ' near the pool in the early morning.',
+                answer: 'swimming'
+            }, {
+                id: 5,
+                before: 'His favourite hobbies are surfing and ',
+                after: ' in the ocean.',
+                answer: 'scuba diving'
+            }];
+
+            const total = fillData.length;
+            let filledState = new Array(total).fill(null);
+            let wordBank = fillData.map(item => item.answer);
+            let selectedWord = null;
+            let isProcessingFill = false;
+
+            const container = document.getElementById('fillSentencesContainer');
+            const bankEl = document.getElementById('wordBankMini');
+            const feedback = document.getElementById('fillFeedback');
+            const progress = document.getElementById('fillProgress');
+            const resetBtn = document.getElementById('resetFillBtn');
+
+            function shuffleBank(arr) {
+                const a = [...arr];
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+
+            let shuffledWords = shuffleBank(wordBank);
+
+            function renderSentences() {
+                container.innerHTML = '';
+                fillData.forEach((item, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'blank-sentence';
+
+                    const beforeSpan = document.createElement('span');
+                    beforeSpan.textContent = item.before;
+
+                    const blank = document.createElement('span');
+                    blank.className = 'blank-highlight';
+                    blank.dataset.index = idx;
+                    blank.dataset.answer = item.answer;
+                    const filledWord = filledState[idx];
+                    if (filledWord) {
+                        blank.textContent = filledWord;
+                        blank.classList.add('filled');
+                        if (filledWord === item.answer) {
+                            blank.classList.add('correct');
+                        } else {
+                            blank.classList.add('wrong');
+                        }
+                    } else {
+                        blank.textContent = '______';
+                    }
+
+                    blank.addEventListener('click', () => {
+                        if (isProcessingFill) return;
+                        if (!selectedWord) {
+                            feedback.className = 'feedback-bar error';
+                            feedback.textContent = '⚠️ First tap a word from the bank!';
+                            setTimeout(() => {
+                                if (!isProcessingFill) {
+                                    feedback.className = 'feedback-bar idle';
+                                    feedback.textContent = '💡 Pick a word, then tap a blank.';
+                                }
+                            }, 1500);
+                            return;
+                        }
+                        if (filledState[idx]) {
+                            feedback.className = 'feedback-bar error';
+                            feedback.textContent = '⚠️ This blank is already filled!';
+                            setTimeout(() => {
+                                if (!isProcessingFill) {
+                                    feedback.className = 'feedback-bar idle';
+                                    feedback.textContent = '💡 Pick a word, then tap a blank.';
+                                }
+                            }, 1500);
+                            return;
+                        }
+
+                        const word = selectedWord;
+                        const correct = item.answer;
+
+                        if (word === correct) {
+                            filledState[idx] = word;
+                            const bankIdx = shuffledWords.indexOf(word);
+                            if (bankIdx > -1) {
+                                shuffledWords.splice(bankIdx, 1);
+                            }
+                            selectedWord = null;
+                            feedback.className = 'feedback-bar success';
+                            feedback.textContent = `✅ Correct! "${word}" is right!`;
+                            renderAll();
+                            const filledCount = filledState.filter(v => v !== null).length;
+                            if (filledCount === total) {
+                                feedback.className = 'feedback-bar complete';
+                                feedback.textContent = '🎉 Brilliant! You filled all 6 blanks! 🌟';
+                            } else {
+                                setTimeout(() => {
+                                    if (filledCount < total) {
+                                        feedback.className = 'feedback-bar idle';
+                                        feedback.textContent = '💡 Pick a word, then tap a blank.';
+                                    }
+                                    isProcessingFill = false;
+                                }, 1000);
+                            }
+                            if (filledCount === total) {
+                                isProcessingFill = false;
+                            } else {
+                                setTimeout(() => { isProcessingFill = false; }, 400);
+                            }
+                        } else {
+                            blank.classList.add('wrong');
+                            feedback.className = 'feedback-bar error';
+                            feedback.textContent = `❌ "${word}" doesn't fit here. Try another blank!`;
+                            setTimeout(() => {
+                                blank.classList.remove('wrong');
+                                if (filledState.filter(v => v !== null).length < total) {
+                                    feedback.className = 'feedback-bar idle';
+                                    feedback.textContent = '💡 Pick a word, then tap a blank.';
+                                }
+                                isProcessingFill = false;
+                            }, 1200);
+                            isProcessingFill = true;
+                        }
+                    });
+
+                    const afterSpan = document.createElement('span');
+                    afterSpan.textContent = item.after;
+
+                    div.appendChild(beforeSpan);
+                    div.appendChild(blank);
+                    div.appendChild(afterSpan);
+                    container.appendChild(div);
+                });
+                updateProgress();
+            }
+
+            function renderBank() {
+                bankEl.innerHTML = '';
+                shuffledWords.forEach(word => {
+                    const span = document.createElement('span');
+                    span.className = 'bank-word';
+                    span.textContent = word;
+                    span.dataset.word = word;
+                    if (selectedWord === word) {
+                        span.classList.add('selected');
+                    }
+                    span.addEventListener('click', () => {
+                        if (isProcessingFill) return;
+                        if (selectedWord === word) {
+                            selectedWord = null;
+                        } else {
+                            selectedWord = word;
+                        }
+                        renderBank();
+                        feedback.className = 'feedback-bar idle';
+                        feedback.textContent = `🔍 Selected: "${selectedWord || 'none'}" — tap a blank to place it.`;
+                    });
+                    bankEl.appendChild(span);
+                });
+            }
+
+            function updateProgress() {
+                const filled = filledState.filter(v => v !== null).length;
+                progress.textContent = `${filled} / ${total} completed`;
+                if (filled === total) {
+                    progress.textContent = '🎉 All done!';
+                }
+            }
+
+            function renderAll() {
+                renderSentences();
+                renderBank();
+                updateProgress();
+            }
+
+            function resetFill() {
+                if (isProcessingFill) return;
+                filledState = new Array(total).fill(null);
+                shuffledWords = shuffleBank(fillData.map(item => item.answer));
+                selectedWord = null;
+                feedback.className = 'feedback-bar idle';
+                feedback.textContent = '💡 Pick a word, then tap a blank.';
+                renderAll();
+            }
+
+            resetBtn.addEventListener('click', resetFill);
+            renderAll();
+        })();
+
+        // ============================================================
+        //  QUIZ (unchanged)
+        // ============================================================
+        (function() {
+            const quizData = [{
+                id: 0,
+                question: 'We need to ______ a room for our holiday in July.',
+                options: ['book', 'pack', 'camp'],
+                correct: 0
+            }, {
+                id: 1,
+                question: 'I love ______ because I enjoy swimming with fish.',
+                options: ['sunbathing', 'scuba diving', 'sightseeing'],
+                correct: 1
+            }, {
+                id: 2,
+                question: 'Don\'t forget to ______ your sunscreen and towels.',
+                options: ['book', 'pack', 'camp'],
+                correct: 1
+            }, {
+                id: 3,
+                question: 'We spent the whole day ______ around Rome — we saw the Colosseum!',
+                options: ['sunbathing', 'camping', 'sightseeing'],
+                correct: 2
+            }, {
+                id: 4,
+                question: 'They stayed in a ______ up in the trees — it was so cool!',
+                options: ['hotel', 'tree house', 'tent'],
+                correct: 1
+            }];
+
+            const totalQ = quizData.length;
+            let answers = new Array(totalQ).fill(null);
+            let answered = new Array(totalQ).fill(false);
+            let isProcessingQuiz = false;
+
+            const container = document.getElementById('quizContainer');
+            const feedback = document.getElementById('quizFeedback');
+            const progress = document.getElementById('quizProgress');
+            const resetBtn = document.getElementById('resetQuizBtn');
+
+            function renderQuiz() {
+                container.innerHTML = '';
+                quizData.forEach((q, qIdx) => {
+                    const div = document.createElement('div');
+                    div.className = 'quiz-item';
+
+                    const qText = document.createElement('div');
+                    qText.className = 'q-text';
+                    qText.textContent = `${qIdx+1}. ${q.question}`;
+                    div.appendChild(qText);
+
+                    const optsDiv = document.createElement('div');
+                    optsDiv.className = 'quiz-options';
+
+                    q.options.forEach((optText, optIdx) => {
+                        const opt = document.createElement('div');
+                        opt.className = 'opt';
+                        opt.textContent = optText;
+                        opt.dataset.optindex = optIdx;
+
+                        const isAnswered = answered[qIdx];
+                        const selected = answers[qIdx];
+
+                        if (isAnswered) {
+                            opt.classList.add('disabled');
+                            if (optIdx === q.correct) {
+                                opt.classList.add('correct');
+                            } else if (selected === optIdx && optIdx !== q.correct) {
+                                opt.classList.add('wrong');
+                            }
+                            if (selected === optIdx && optIdx === q.correct) {
+                                opt.classList.add('correct');
+                            }
+                        } else {
+                            if (selected === optIdx) {
+                                opt.classList.add('selected');
+                            }
+                            opt.addEventListener('click', () => handleQuizClick(qIdx, optIdx));
+                        }
+
+                        optsDiv.appendChild(opt);
+                    });
+
+                    div.appendChild(optsDiv);
+                    container.appendChild(div);
+                });
+                updateQuizProgress();
+            }
+
+            function handleQuizClick(qIdx, optIdx) {
+                if (isProcessingQuiz) return;
+                if (answered[qIdx]) return;
+
+                const q = quizData[qIdx];
+                const isCorrect = (optIdx === q.correct);
+
+                answers[qIdx] = optIdx;
+                answered[qIdx] = true;
+
+                renderQuiz();
+
+                if (isCorrect) {
+                    feedback.className = 'feedback-bar success';
+                    feedback.textContent = `✅ Q${qIdx+1} correct!`;
+                } else {
+                    feedback.className = 'feedback-bar error';
+                    feedback.textContent = `❌ Q${qIdx+1} — correct answer: "${q.options[q.correct]}"`;
+                }
+
+                const allAnswered = answered.every(v => v === true);
+                if (allAnswered) {
+                    feedback.className = 'feedback-bar complete';
+                    feedback.textContent = '🎉 Great job! You completed all 5 questions! 🌟';
+                }
+            }
+
+            function updateQuizProgress() {
+                const done = answered.filter(v => v === true).length;
+                progress.textContent = `${done} / ${totalQ} answered`;
+                if (done === totalQ) {
+                    progress.textContent = '🎉 All answered!';
+                }
+            }
+
+            function resetQuiz() {
+                if (isProcessingQuiz) return;
+                answers = new Array(totalQ).fill(null);
+                answered = new Array(totalQ).fill(false);
+                feedback.className = 'feedback-bar idle';
+                feedback.textContent = '💡 Tap an option for each question.';
+                renderQuiz();
+            }
+
+            resetBtn.addEventListener('click', resetQuiz);
+            renderQuiz();
+        })();
+    </script>
+
+</body>
+</html>
